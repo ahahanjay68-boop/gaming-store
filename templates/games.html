@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Games | GamingStore
+
+    </title>
+
+    <link rel="stylesheet"
+
+    href="{{ url_for(
+
+    'static',
+
+    filename='css/style.css'
+
+    ) }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <h2 class="logo">
+
+        GamingStore
+
+    </h2>
+
+    <ul class="nav-links">
+
+        <li>
+
+            <a href="/">
+
+                Home
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a class="active"
+
+            href="/games">
+
+                Games
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="page-hero">
+
+    <h1>
+
+        Game Marketplace
+
+    </h1>
+
+    <p>
+
+        Choose your favorite game
+
+    </p>
+
+</section>
+
+<!-- GAMES -->
+
+<section class="games-page">
+
+    <div class="game-grid">
+
+        <!-- ARKNIGHTS -->
+
+        <div class="game-card">
+
+            <img
+
+            src="{{ url_for(
+
+            'static',
+
+            filename='images/Arknights - Rhodes Island.jpg'
+
+            ) }}"
+
+            alt="Arknights">
+
+            <h2>
+
+                Arknights
+
+            </h2>
+
+            <p>
+
+                Topup + Account Services
+
+            </p>
+
+            <a href="/store/arknights">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- GENSHIN -->
+
+        <div class="game-card">
+
+            <img
+
+            src="{{ url_for(
+
+            'static',
+
+            filename='images/Genshin Impact.jpg'
+
+            ) }}"
+
+            alt="Genshin">
+
+            <h2>
+
+                Genshin Impact
+
+            </h2>
+
+            <p>
+
+                Genesis Crystal + Services
+
+            </p>
+
+            <a href="/store/genshin">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- VALORANT -->
+
+        <div class="game-card">
+
+            <img
+
+            src="{{ url_for(
+
+            'static',
+
+            filename='images/Valorant.jpg'
+
+            ) }}"
+
+            alt="Valorant">
+
+            <h2>
+
+                Valorant
+
+            </h2>
+
+            <p>
+
+                VP + Coaching Services
+
+            </p>
+
+            <a href="/store/valorant">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

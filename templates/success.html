@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Order Success
+
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <section class="page-hero">
+
+        <h1>
+
+            Order Submitted
+
+        </h1>
+
+        <p>
+
+            Your order has been received.
+
+        </p>
+
+    </section>
+
+    <section class="checkout-page">
+
+        <div class="checkout-box">
+
+            <h2>
+
+                Order Summary
+
+            </h2>
+
+            <p><strong>Game:</strong> {{ game }}</p>
+
+            <p><strong>Product:</strong> {{ product }}</p>
+
+            <p><strong>UID:</strong> {{ uid }}</p>
+
+            <p><strong>Server:</strong> {{ server }}</p>
+
+            <p><strong>Contact:</strong> {{ contact }}</p>
+
+            <p><strong>Payment:</strong> {{ payment }}</p>
+
+            <div class="payment-box">
+
+                <h3>
+
+                    Payment Instructions
+
+                </h3>
+
+                {% if payment == "DANA" %}
+
+                    <p>
+
+                        Send payment to:
+
+                    </p>
+
+                    <h2>
+
+                        081399866903
+
+                    </h2>
+
+                    <p>
+
+                        GamingStore Official
+
+                    </p>
+
+                {% elif payment == "OVO" %}
+
+                    <p>
+
+                        Send payment to:
+
+                    </p>
+
+                    <h2>
+
+                        081399866903
+
+                    </h2>
+
+                    <p>
+
+                        GamingStore Official
+
+                    </p>
+
+                {% elif payment == "QRIS" %}
+
+                    <p>
+
+                        Scan QRIS Below:
+
+                    </p>
+
+                    <img
+
+                    src="{{ url_for(
+
+                        'static',
+
+                        filename='images/qriss(1).jpg'
+
+                    ) }}"
+
+                    class="qris-image"
+
+                    alt="QRIS">
+
+                    <p>
+
+                        GamingStore Official QRIS
+
+                    </p>
+
+                {% elif payment == "Bank Transfer" %}
+
+                    <p>
+
+                        Transfer to bank account:
+
+                    </p>
+
+                    <h2>
+
+                        BCA — 1234567890
+
+                    </h2>
+
+                    <p>
+
+                        GamingStore Official
+
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <form
+
+            method="POST"
+
+            action="/upload-proof/{{ order_id }}"
+
+            enctype="multipart/form-data"
+
+            class="proof-form">
+
+                <h3>
+
+                    Upload Payment Proof
+
+                </h3>
+
+                <input
+
+                type="file"
+
+                name="proof"
+
+                required>
+
+                <button
+
+                class="upload-btn"
+
+                type="submit">
+
+                    Upload Proof
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

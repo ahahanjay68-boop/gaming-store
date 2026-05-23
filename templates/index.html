@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        GamingStore
+
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+    <h2 class="logo">
+
+        GamingStore
+
+    </h2>
+
+    <ul class="nav-links">
+
+        <li>
+
+            <a href="/" class="active" >
+
+                Home
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/games">
+
+                Games
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+    <!-- HERO -->
+
+   <section class="hero">
+
+    <h1>
+
+        Gaming Topup & Services
+
+    </h1>
+
+    <p>
+
+        Fast • Secure • Trusted Gaming Marketplace
+
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="/games">
+
+            <button class="primary-btn">
+
+                Shop Now
+
+            </button>
+
+        </a>
+
+        <a href="/games">
+
+            <button class="secondary-btn">
+
+                View Games
+
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+
+ <!-- FEATURED GAMES -->
+
+<section class="featured-games">
+
+    <h2>
+
+        Featured Games
+
+    </h2>
+
+    <div class="game-grid">
+
+        <!-- ARKNIGHTS -->
+
+        <div class="game-card">
+            <img src="{{ url_for('static', filename='images/Arknights - Rhodes Island.jpg') }}"
+                 alt="Arknights">
+            <h3>
+
+                Arknights
+
+            </h3>
+
+            <p>
+
+                Topup + Gaming Services
+
+            </p>
+
+            <a href="/store/arknights">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- GENSHIN -->
+
+        <div class="game-card">
+            <img src="{{ url_for('static', filename='images/Genshin Impact.jpg') }}"
+                 alt="Genshin Impact">
+            <h3>
+
+                Genshin Impact
+
+            </h3>
+
+            <p>
+
+                Genesis Crystal + Farming
+
+            </p>
+
+            <a href="/store/genshin">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- VALORANT -->
+
+        <div class="game-card">
+
+            <img src="{{ url_for('static', filename='images/Valorant.jpg') }}"
+                 alt="Valorant">
+
+            <h3>
+
+                Valorant
+
+            </h3>
+
+            <p>
+
+                Radianite + Account Services
+
+            </p>
+
+            <a href="/store/valorant">
+
+                <button>
+
+                    Open Store
+
+                </button>
+
+            </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <h3>
+
+        GamingStore
+
+    </h3>
+
+    <p>
+
+        Fast • Secure • Trusted Gaming Marketplace
+
+    </p>
+
+    <div class="footer-links">
+
+    <a href="#">
+
+        Discord
+
+    </a>
+
+    <a href="#">
+
+        Instagram
+
+    </a>
+
+    <a href="#">
+
+        WhatsApp
+
+    </a>
+
+</div>
+
+    <p class="copyright">
+
+        © 2026 GamingStore
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

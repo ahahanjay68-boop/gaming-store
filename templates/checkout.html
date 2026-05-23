@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Checkout
+
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h2 class="logo">
+
+            GamingStore
+
+        </h2>
+
+        <ul class="nav-links">
+
+            <li>
+
+                <a href="/">
+
+                    Home
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/games">
+
+                    Games
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="page-hero">
+
+        <h1>
+
+            Checkout
+
+        </h1>
+
+        <p>
+
+            Complete your order details.
+
+        </p>
+
+    </section>
+
+    <!-- CHECKOUT FORM -->
+
+    <section class="checkout-page">
+
+        <div class="checkout-box">
+
+            <h2>
+
+                Order Information
+
+            </h2>
+
+            <div class="checkout-summary">
+
+    <h3>
+
+        Selected Game:
+
+        {{ game }}
+
+    </h3>
+
+    <h3>
+
+        Product:
+
+        {{ product }}
+
+    </h3>
+
+</div>
+
+            <form method="POST">
+
+                <input
+                type="text"
+name="uid"
+placeholder="Game UID"
+required>
+
+                <input
+                type="text"
+                name="server"
+                placeholder="Server">
+
+                <input
+                type="text"
+                name="contact"
+                placeholder="Contact Number">
+
+                <select name="payment" required>
+
+    <option value="">
+
+        Select Payment Method
+
+    </option>
+
+    <option value="DANA">
+
+        DANA
+
+    </option>
+
+    <option value="OVO">
+
+        OVO
+
+    </option>
+
+    <option value="QRIS">
+
+        QRIS
+
+    </option>
+
+    <option value="Bank Transfer">
+
+        Bank Transfer
+
+    </option>
+
+</select>
+
+                <button>
+
+                    Submit Order
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

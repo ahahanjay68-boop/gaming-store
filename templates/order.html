@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Orders Dashboard
+
+    </title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<section class="games-page">
+
+    <h1 class="section-title">
+
+        Admin Orders
+
+    </h1>
+
+    <div class="checkout-box">
+
+        {% for order in orders %}
+
+        <div class="checkout-summary">
+
+            <p>
+
+                <strong>ID:</strong>
+
+                {{ order[0] }}
+
+            </p>
+
+            <p>
+
+                <strong>Game:</strong>
+
+                {{ order[1] }}
+
+            </p>
+
+            <p>
+
+                <strong>Product:</strong>
+
+                {{ order[2] }}
+
+            </p>
+
+            <p>
+
+                <strong>UID:</strong>
+
+                {{ order[3] }}
+
+            </p>
+
+            <p>
+
+                <strong>Server:</strong>
+
+                {{ order[4] }}
+
+            </p>
+
+            <p>
+
+                <strong>Contact:</strong>
+
+                {{ order[5] }}
+
+            </p>
+
+            <p>
+
+                <strong>Payment:</strong>
+
+                {{ order[6] }}
+
+            </p>
+
+            <div class="status-row">
+
+                <strong>Status:</strong>
+
+                <span class="status-badge {{ order[7]|lower }}">
+
+                    {{ order[7] }}
+
+                </span>
+
+            </div>
+
+            <div class="status-buttons">
+
+                <a href="/update-status/{{ order[0] }}/Pending">
+
+                    <button class="pending-btn">
+
+                        Pending
+
+                    </button>
+
+                </a>
+
+                <a href="/update-status/{{ order[0] }}/Processing">
+
+                    <button class="processing-btn">
+
+                        Processing
+
+                    </button>
+
+                </a>
+
+                <a href="/update-status/{{ order[0] }}/Completed">
+
+                    <button class="complete-btn">
+
+                        Completed
+
+                    </button>
+
+                </a>
+
+                <a href="/update-status/{{ order[0] }}/Approved">
+
+                    <button class="approve-btn">
+
+                        Approve
+
+                    </button>
+
+                </a>
+
+                <a href="/update-status/{{ order[0] }}/Rejected">
+
+                    <button class="reject-btn">
+
+                        Reject
+
+                    </button>
+
+                </a>
+
+            </div>
+
+            <p>
+
+                <strong>Payment Proof:</strong>
+
+            </p>
+
+            {% if order[8] %}
+
+            <img
+
+            src="{{ url_for(
+
+                'static',
+
+                filename='uploads/' + order[8]
+
+            ) }}"
+
+            class="proof-image"
+
+            alt="Payment Proof">
+
+            {% else %}
+
+            <p>
+
+                No proof uploaded.
+
+            </p>
+
+            {% endif %}
+
+            <div class="delete-wrapper">
+
+                <a href="/delete-order/{{ order[0] }}">
+
+                    <button class="delete-btn">
+
+                        Delete Order
+
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

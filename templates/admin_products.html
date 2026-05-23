@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+
+Admin Products
+
+</title>
+
+<link rel="stylesheet"
+
+href="{{ url_for(
+'static',
+filename='css/style.css'
+) }}">
+
+</head>
+
+<body>
+
+<section class="games-page">
+
+<h1 class="section-title">
+
+Admin Products
+
+</h1>
+
+<div class="checkout-box">
+
+<form method="POST" class="product-form">
+
+<input
+type="text"
+name="game"
+placeholder="Game"
+required>
+
+<input
+type="text"
+name="name"
+placeholder="Product Name"
+required>
+
+<input
+type="text"
+name="price"
+placeholder="Price"
+required>
+
+<input
+type="text"
+name="type"
+placeholder="Type"
+required>
+
+<button type="submit">
+
+Add Product
+
+</button>
+
+</form>
+
+</div>
+
+<div class="game-grid">
+
+{% for product in products %}
+
+<div class="game-card">
+
+<h3>
+
+{{ product[2] }}
+
+</h3>
+
+<p>
+
+Game: {{ product[1] }}
+
+</p>
+
+<p>
+
+Rp {{ product[3] }}
+
+</p>
+
+<p>
+
+Type: {{ product[4] }}
+
+</p>
+
+<div class="product-actions">
+
+<a href="/edit-product/{{ product[0] }}">
+
+<button class="edit-btn">
+
+    Edit
+
+</button>
+
+</a>
+
+<a href="/delete-product/{{ product[0] }}">
+
+<button class="delete-btn">
+
+    Delete
+
+</button>
+
+</a>
+
+</div>
+
+<button class="processing-btn">
+
+Edit
+
+</button>
+
+</a>
+
+<a href="/delete-product/{{ product[0] }}">
+
+<button class="delete-btn">
+
+Delete
+
+</button>
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+</body>
+
+</html>

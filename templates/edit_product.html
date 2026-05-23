@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+
+Edit Product
+
+</title>
+
+<link rel="stylesheet"
+
+href="{{ url_for(
+'static',
+filename='css/style.css'
+) }}">
+
+</head>
+
+<body>
+
+<section class="games-page">
+
+<h1 class="section-title">
+
+Edit Product
+
+</h1>
+
+<div class="checkout-box">
+
+<form method="POST">
+
+<input
+
+type="text"
+
+name="game"
+
+value="{{ product[1] }}"
+
+required>
+
+<input
+
+type="text"
+
+name="name"
+
+value="{{ product[2] }}"
+
+required>
+
+<input
+
+type="text"
+
+name="price"
+
+value="{{ product[3] }}"
+
+required>
+
+<input
+
+type="text"
+
+name="type"
+
+value="{{ product[4] }}"
+
+required>
+
+<button type="submit">
+
+Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+</body>
+
+</html> 
